@@ -6,6 +6,7 @@ permalink: /publication/2027-ocap-mental-health-monitoring
 date: 2026-11-13
 status: accepted
 venue: "KDD 2027 AI4Science Track (Oral)"
+paperurl: "https://arxiv.org/abs/2612.07357"
 citation: '**Zhuoxuan Huang**, Huigui Yan, Yingpeng Du, Dailong You, Haiyang Geng, Zhu Sun*. "OCAP: Online Collaborative Adapter Personalization for Personalized Mental-Health Monitoring". <i>The 33rd SIGKDD Conference on Knowledge Discovery and Data Mining</i> (KDD; **Oral**), 2027.'
 ---
 
