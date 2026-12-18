@@ -1,0 +1,34 @@
+{% assign current_year = site.time | date: "%Y" %}
+{% assign news_by_year = site.data.news | group_by_exp: "item", "item.month | slice: 0, 4" | sort: "name" | reverse %}
+{% assign older_news = "" %}
+<div class="news">
+  {% for year in news_by_year %}
+    {% if year.name > current_year %}{% continue %}{% endif %}
+    {% capture entries %}
+      <ul data-news-year="{{ year.name }}">
+        {% for item in year.items %}
+          <li>🎉 <time datetime="{{ item.month }}">[{{ item.month | append: "-01" | date: "%b %Y" }}]</time> {{ item.text }}</li>
+        {% endfor %}
+      </ul>
+    {% endcapture %}
+    {% if year.name == current_year %}
+      {{ entries }}
+    {% else %}
+      {% assign older_news = older_news | append: entries %}
+    {% endif %}
+  {% endfor %}
+  {% if older_news != "" %}
+    <details class="news-archive">
+      <summary>Earlier news</summary>
+      {{ older_news }}
+    </details>
+  {% endif %}
+</div>
+{% comment %}Move last year's news into the archive even if Pages hasn't rebuilt yet.{% endcomment %}
+<script type="module">
+  const latestNews = document.querySelector(".news > [data-news-year]");
+  const archiveToggle = document.querySelector(".news-archive > summary");
+  if (latestNews && archiveToggle && Number(latestNews.dataset.newsYear) < new Date().getFullYear()) {
+    archiveToggle.after(latestNews);
+  }
+</script>

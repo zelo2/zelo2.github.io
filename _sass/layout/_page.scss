@@ -107,6 +107,19 @@
   }
 }
 
+.news-archive {
+  summary {
+    cursor: pointer;
+    padding: 0.5em 0;
+    font-weight: bold;
+    border-bottom: 1px solid var(--global-border-color);
+
+    &:hover, &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+}
+
 .page__hero {
   position: relative;
   margin-bottom: 2em;

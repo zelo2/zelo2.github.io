@@ -4,6 +4,7 @@ collection: publications
 category: conferences
 permalink: /publication/2027-ocap-mental-health-monitoring
 date: 2026-11-13
+publication_year: 2027
 status: accepted
 venue: "KDD 2027 AI4Science Track (Oral)"
 paperurl: "https://arxiv.org/abs/2612.07357"

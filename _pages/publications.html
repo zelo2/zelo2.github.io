@@ -9,14 +9,17 @@ author_profile: true
   <div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
 {% endif %}
 
-{% assign publications_by_date = site.publications | sort: "date" %}
-{% for post in publications_by_date reversed %}
-  {% if post.citation %}
+{% comment %}An acceptance can precede the conference year. Keep the date for ordering within each year.{% endcomment %}
+{% assign publications = site.publications | where_exp: "post", "post.citation" | sort: "date" | reverse %}
+{% assign years = publications | group_by_exp: "post", "post.publication_year | default: post.date | slice: 0, 4" | sort: "name" | reverse %}
+{% for year in years %}
+  <h2 id="{{ year.name }}" class="archive__subtitle">{{ year.name }}</h2>
+  {% for post in year.items %}
     <p>
       {{ post.citation | markdownify | remove: "<p>" | remove: "</p>" }}
       {% if post.paperurl %} <a href="{{ post.paperurl }}">[paper]</a>{% endif %}
       {% if post.codeurl %} <a href="{{ post.codeurl }}">[code]</a>{% endif %}
       {% if post.bibtexurl %} <a href="{{ post.bibtexurl }}">BibTeX</a>{% endif %}
     </p>
-  {% endif %}
+  {% endfor %}
 {% endfor %}
